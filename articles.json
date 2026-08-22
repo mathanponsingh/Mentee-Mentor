@@ -1,0 +1,72 @@
+[
+  {
+    "_id": {
+      "$oid": "6a866e195d9f7dada653ac94"
+    },
+    "title": "SLB, Formentera working to activate drilling rigs in Venezuela, executives say",
+    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOWGlQZDZDeWwwaHc5X1o5Mmpkck9LWDRteUplR2FDaXg0V3BsQkFhTXE3NEwxMEdtTmdmTDMxUFZXSF83UGlEbTItNnZEd1YwbHk5d0d1T3YxMVo1Sll2Q2ZUZUo2dzdTZnF3TllUMlQ0QVJ3cUMyOUhVMUNEeldMWndVMmxRa3p1ZDg1ampTUmNZQnJLNVZaNHFfUm5UeTAxdW1UcjVkU2M3Zk5YZHljQzFjdHI1ZThBaC1WNlh0OA?oc=5",
+    "time": "Wed, 19 Aug 2026 18:45:45 GMT",
+    "description": "SLB, Formentera working to activate drilling rigs in Venezuela, executives say",
+    "image": null,
+    "imageAlt": null,
+    "createdAt": {
+      "$date": "2026-08-19T18:45:45.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a866e195d9f7dada653ac95"
+    },
+    "title": "Tech Giants Agree on New Open Standard for Decentralized Web Applications",
+    "link": "https://news.google.com",
+    "time": "Thu, 20 Aug 2026 09:30:00 GMT",
+    "description": "Leading tech organizations have signed a joint memorandum to build out dynamic, privacy-first decentralized protocols starting late next year.",
+    "image": "https://picsum.photos/800/450?random=1",
+    "imageAlt": "Abstract decentralized network concept",
+    "createdAt": {
+      "$date": "2026-08-20T09:30:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a866e195d9f7dada653ac96"
+    },
+    "title": "Clean Energy Breakthrough: Solar Cells Achieve Unprecedented 35% Efficiency",
+    "link": "https://news.google.com",
+    "time": "Tue, 18 Aug 2026 14:15:00 GMT",
+    "description": "Researchers at the Energy Institute have announced a next-generation silicon-perovskite tandem solar cell that sets a new efficiency benchmark.",
+    "image": "https://picsum.photos/800/450?random=2",
+    "imageAlt": "Modern solar panels on a green field",
+    "createdAt": {
+      "$date": "2026-08-18T14:15:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a866e195d9f7dada653ac97"
+    },
+    "title": "Exploring the Depths of the Mariana Trench: New Species Discovered",
+    "link": "https://news.google.com",
+    "time": "Mon, 17 Aug 2026 10:05:00 GMT",
+    "description": "A deep-sea robotic expedition has captured high-definition footage of unknown bioluminescent organisms living at depths exceeding 10,000 meters.",
+    "image": "https://picsum.photos/800/450?random=3",
+    "imageAlt": null,
+    "createdAt": {
+      "$date": "2026-08-17T10:05:00.000Z"
+    }
+  },
+  {
+    "_id": {
+      "$oid": "6a866e195d9f7dada653ac98"
+    },
+    "title": "The Rise of Neuromorphic Computing in Everyday Consumer Electronics",
+    "link": "https://news.google.com",
+    "time": "Sun, 16 Aug 2026 08:00:00 GMT",
+    "description": "Neuromorphic chips mimic the human brain structure to process complex artificial intelligence tasks locally on mobile devices with fractional battery drain.",
+    "image": "https://picsum.photos/800/450?random=3",
+    "imageAlt": "Glowing abstract neural network model",
+    "createdAt": {
+      "$date": "2026-08-16T08:00:00.000Z"
+    }
+  }
+]
