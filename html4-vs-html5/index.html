@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML4 vs HTML5 – The Evolution of the Web</title>
+  <meta name="description" content="An interactive, visual comparison of HTML4 and HTML5 covering semantics, multimedia, APIs, forms, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:   #080b14;
+      --bg-card:   #0d1120;
+      --bg-glass:  rgba(255,255,255,0.04);
+      --border:    rgba(255,255,255,0.08);
+      --html4:     #ff6b6b;
+      --html4-dim: rgba(255,107,107,0.15);
+      --html4-glow:rgba(255,107,107,0.35);
+      --html5:     #43e97b;
+      --html5-dim: rgba(67,233,123,0.12);
+      --html5-glow:rgba(67,233,123,0.35);
+      --accent:    #a78bfa;
+      --muted:     #6b7280;
+      --text:      #e8eaf0;
+      --text-dim:  #9ca3af;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-card: 0 4px 40px rgba(0,0,0,0.5);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .bg-orbs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .orb { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.18; animation: drift 20s ease-in-out infinite alternate; }
+    .orb-1 { width: 700px; height: 700px; background: var(--html4); top: -200px; left: -150px; animation-delay: 0s; }
+    .orb-2 { width: 600px; height: 600px; background: var(--html5); bottom: -200px; right: -100px; animation-delay: -8s; }
+    .orb-3 { width: 400px; height: 400px; background: var(--accent); top: 40%; left: 40%; animation-delay: -4s; }
+    @keyframes drift { from { transform: translate(0,0) scale(1); } to { transform: translate(40px,30px) scale(1.1); } }
+
+    .page-wrap { position: relative; z-index: 1; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(8,11,20,0.8);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); padding: 0 2rem;
+    }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .nav-logo { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.02em; background: linear-gradient(135deg,var(--html4),var(--accent),var(--html5)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--text-dim); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { max-width: 1200px; margin: 0 auto; padding: 100px 2rem 80px; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 100px; padding: 0.4rem 1.2rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 2rem; }
+    .hero h1 { font-size: clamp(2.8rem,7vw,5.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+    .hero h1 .h4 { color: var(--html4); }
+    .hero h1 .h5 { color: var(--html5); }
+    .hero h1 .vs { font-size: 0.5em; vertical-align: middle; background: var(--bg-glass); border: 1px solid var(--border); border-radius: 8px; padding: 0.15em 0.4em; margin: 0 0.3em; color: var(--text-dim); }
+    .hero-sub { font-size: 1.15rem; color: var(--text-dim); max-width: 640px; margin: 0 auto 3rem; }
+    .hero-stats { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg,var(--html5),var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .stat-label { font-size: 0.82rem; color: var(--text-dim); font-weight: 500; margin-top: 0.2rem; }
+
+    section { max-width: 1200px; margin: 0 auto; padding: 80px 2rem; }
+    .section-title { text-align: center; margin-bottom: 3rem; }
+    .section-title h2 { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.7rem; }
+    .section-title p { color: var(--text-dim); font-size: 1rem; max-width: 560px; margin: 0 auto; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 720px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 2rem; box-shadow: var(--shadow-card); transition: transform 0.3s, box-shadow 0.3s; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 60px rgba(0,0,0,0.6); }
+    .card.html4 { border-top: 3px solid var(--html4); }
+    .card.html5 { border-top: 3px solid var(--html5); }
+    .card-header { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.4rem; }
+    .card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .card.html4 .card-icon { background: var(--html4-dim); }
+    .card.html5 .card-icon { background: var(--html5-dim); }
+    .card-title { font-size: 1.1rem; font-weight: 700; }
+    .card.html4 .card-title { color: var(--html4); }
+    .card.html5 .card-title { color: var(--html5); }
+    .card-body { font-size: 0.92rem; color: var(--text-dim); line-height: 1.75; }
+    .card-body ul { padding-left: 1.2rem; }
+    .card-body li { margin-bottom: 0.4rem; }
+
+    .code-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 720px) { .code-compare { grid-template-columns: 1fr; } }
+    .code-block { background: #0a0f1e; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .code-header { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.2rem; border-bottom: 1px solid var(--border); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+    .code-block.html4 .code-header { color: var(--html4); background: var(--html4-dim); }
+    .code-block.html5 .code-header { color: var(--html5); background: var(--html5-dim); }
+    .code-block pre { padding: 1.2rem; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 0.82rem; line-height: 1.8; color: #c9d1d9; }
+    .tag { color: #79c0ff; }
+    .attr { color: #ffab70; }
+    .val { color: #a5d6ff; }
+    .cmt { color: #6e7681; font-style: italic; }
+    .kw { color: #ff7b72; }
+    .fn { color: #d2a8ff; }
+    .str { color: #a5d6ff; }
+
+    .table-wrap { overflow-x: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+    table { width: 100%; border-collapse: collapse; background: var(--bg-card); font-size: 0.9rem; }
+    thead th { padding: 1rem 1.4rem; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 1px solid var(--border); }
+    thead th:first-child { color: var(--text-dim); text-align: left; }
+    thead th:nth-child(2) { color: var(--html4); text-align: center; }
+    thead th:nth-child(3) { color: var(--html5); text-align: center; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.03); }
+    tbody td { padding: 0.9rem 1.4rem; }
+    tbody td:first-child { color: var(--text); font-weight: 500; }
+    tbody td:not(:first-child) { text-align: center; }
+    .yes { color: var(--html5); font-size: 1.1rem; }
+    .no { color: var(--html4); font-size: 1.1rem; }
+
+    .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+    .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom,var(--html4),var(--accent),var(--html5)); transform: translateX(-50%); }
+    @media (max-width: 600px) { .timeline::before { left: 20px; } }
+    .timeline-item { display: flex; gap: 2rem; margin-bottom: 3rem; position: relative; opacity: 0; transform: translateY(20px); transition: opacity 0.5s, transform 0.5s; }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+    .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+    @media (max-width: 600px) { .timeline-item, .timeline-item:nth-child(odd) { flex-direction: row; padding-left: 3rem; } }
+    .timeline-dot { position: absolute; left: 50%; top: 6px; transform: translateX(-50%); width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--bg-deep); z-index: 1; }
+    @media (max-width: 600px) { .timeline-dot { left: 13px; } }
+    .timeline-item:nth-child(odd) .timeline-dot { background: var(--html5); }
+    .timeline-item:nth-child(even) .timeline-dot { background: var(--html4); }
+    .timeline-content { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.2rem 1.5rem; max-width: 45%; }
+    @media (max-width: 600px) { .timeline-content { max-width: 100%; } }
+    .timeline-year { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .timeline-item:nth-child(odd) .timeline-year { color: var(--html5); }
+    .timeline-item:nth-child(even) .timeline-year { color: var(--html4); }
+    .timeline-content h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .timeline-content p { font-size: 0.85rem; color: var(--text-dim); }
+
+    .tags-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 700px) { .tags-demo { grid-template-columns: 1fr; } }
+    .page-layout { background: #0a0f1e; border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.2rem; }
+    .page-layout h3 { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem; }
+    .html4-layout h3 { color: var(--html4); }
+    .html5-layout h3 { color: var(--html5); }
+    .layout-box { border-radius: 6px; padding: 0.5rem 0.8rem; margin-bottom: 0.5rem; font-size: 0.75rem; font-weight: 600; font-family: 'Fira Code', monospace; }
+    .html4-layout .layout-box { background: rgba(255,107,107,0.12); color: var(--html4); border: 1px solid rgba(255,107,107,0.25); }
+    .html5-layout .layout-box { color: var(--html5); border: 1px solid rgba(67,233,123,0.25); }
+    .html5-layout .layout-box.header { background: rgba(67,233,123,0.10); }
+    .html5-layout .layout-box.nav { background: rgba(167,139,250,0.10); color: var(--accent); border-color: rgba(167,139,250,0.25); }
+    .html5-layout .layout-box.main { background: rgba(67,233,123,0.08); }
+    .html5-layout .layout-box.article { background: rgba(67,233,123,0.06); margin-left: 1rem; }
+    .html5-layout .layout-box.aside { background: rgba(167,139,250,0.08); color: var(--accent); border-color: rgba(167,139,250,0.25); }
+    .html5-layout .layout-box.footer { background: rgba(67,233,123,0.08); }
+
+    .api-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 1.2rem; }
+    .api-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.4rem; transition: transform 0.25s, border-color 0.25s; }
+    .api-card:hover { transform: translateY(-3px); border-color: rgba(67,233,123,0.35); }
+    .api-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+    .api-name { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--html5); }
+    .api-desc { font-size: 0.82rem; color: var(--text-dim); line-height: 1.6; }
+
+    .progress-section { max-width: 750px; margin: 0 auto; }
+    .progress-item { margin-bottom: 1.5rem; }
+    .progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .progress-name { font-size: 0.9rem; font-weight: 600; }
+    .progress-vals { display: flex; gap: 1rem; font-size: 0.8rem; font-weight: 600; }
+    .p4 { color: var(--html4); }
+    .p5 { color: var(--html5); }
+    .progress-track { height: 10px; background: rgba(255,255,255,0.06); border-radius: 100px; position: relative; overflow: hidden; }
+    .bar4, .bar5 { position: absolute; top: 0; height: 100%; border-radius: 100px; transition: width 1s cubic-bezier(0.34,1.56,0.64,1); width: 0; }
+    .bar4 { background: var(--html4); left: 0; }
+    .bar5 { background: linear-gradient(90deg,var(--html5),#38f9d7); right: 0; }
+
+    .cta-banner { background: linear-gradient(135deg,rgba(67,233,123,0.08),rgba(167,139,250,0.08)); border: 1px solid rgba(67,233,123,0.2); border-radius: var(--radius-lg); padding: 3.5rem 2rem; text-align: center; margin: 80px auto; max-width: 1160px; }
+    .cta-banner h2 { font-size: clamp(1.6rem,4vw,2.4rem); font-weight: 700; margin-bottom: 0.8rem; }
+    .cta-banner p { color: var(--text-dim); font-size: 1rem; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .cta-btn { display: inline-block; text-decoration: none; background: linear-gradient(135deg,var(--html5),#38f9d7); color: #080b14; font-weight: 700; font-size: 0.95rem; padding: 0.9rem 2.2rem; border-radius: 100px; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 0 30px var(--html5-glow); }
+    .cta-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 0 50px var(--html5-glow); }
+
+    footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); }
+    footer strong { color: var(--html5); }
+
+    .divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    .tab-wrap { margin-bottom: 1.5rem; display: flex; justify-content: center; }
+    .tabs { display: flex; background: var(--bg-card); border: 1px solid var(--border); border-radius: 100px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+    .tab-btn { background: none; border: none; cursor: pointer; padding: 0.55rem 1.5rem; border-radius: 100px; font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 600; color: var(--text-dim); transition: all 0.2s; }
+    .tab-btn.active { background: linear-gradient(135deg,var(--html4),#f093fb); color: #fff; box-shadow: 0 2px 20px rgba(255,107,107,0.4); }
+    .tab-btn.active.h5 { background: linear-gradient(135deg,var(--html5),#38f9d7); color: #080b14; box-shadow: 0 2px 20px rgba(67,233,123,0.4); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<div class="page-wrap">
+
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-logo">HTML4 &#8596; HTML5</div>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#semantic">Semantics</a></li>
+        <li><a href="#code">Code</a></li>
+        <li><a href="#apis">APIs</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-badge">&#127760; Web Standards Evolution</div>
+    <h1>
+      <span class="h4">HTML<sub>4</sub></span>
+      <span class="vs">VS</span>
+      <span class="h5">HTML<sub>5</sub></span>
+    </h1>
+    <p class="hero-sub">
+      A deep-dive into the revolution that transformed the web &mdash; from static documents to rich, interactive experiences.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">1997</div><div class="stat-label">HTML4 Released</div></div>
+      <div class="stat"><div class="stat-num">90+</div><div class="stat-label">New HTML5 Elements</div></div>
+      <div class="stat"><div class="stat-num">2014</div><div class="stat-label">HTML5 Finalized</div></div>
+      <div class="stat"><div class="stat-num">30+</div><div class="stat-label">New APIs in HTML5</div></div>
+    </div>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- Overview -->
+  <section id="overview">
+    <div class="section-title reveal">
+      <h2>What Changed?</h2>
+      <p>HTML5 wasn't just an update &mdash; it was a complete rethinking of the web platform.</p>
+    </div>
+    <div class="compare-grid reveal">
+      <div class="card html4">
+        <div class="card-header">
+          <div class="card-icon">&#128196;</div>
+          <div class="card-title">HTML 4.01</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Released in <strong>1997</strong> by W3C</li>
+            <li>Presentation mixed with structure</li>
+            <li>No native multimedia support</li>
+            <li>Required plugins like Flash &amp; Silverlight</li>
+            <li>Limited form controls</li>
+            <li>No offline capabilities</li>
+            <li>No semantic structure &mdash; all &lt;div&gt;s</li>
+            <li>JavaScript limited to DOM manipulation</li>
+            <li>Strict, Transitional, and Frameset DTDs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card html5">
+        <div class="card-header">
+          <div class="card-icon">&#128640;</div>
+          <div class="card-title">HTML 5</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>Finalized in <strong>2014</strong> by WHATWG/W3C</li>
+            <li>Clear separation of structure, style &amp; behaviour</li>
+            <li>Native audio, video, and canvas</li>
+            <li>No plugins needed &mdash; open standards only</li>
+            <li>Rich form types, validation, and placeholders</li>
+            <li>Local Storage, IndexedDB, Service Workers</li>
+            <li>Semantic tags: &lt;header&gt;, &lt;article&gt;&#8230;</li>
+            <li>WebSockets, Web Workers, Geolocation, etc.</li>
+            <li>Simple, single doctype: &lt;!DOCTYPE html&gt;</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Capability Bars -->
+  <section id="features">
+    <div class="section-title reveal">
+      <h2>Feature Comparison</h2>
+      <p>A side-by-side look at key capabilities across both versions.</p>
+    </div>
+    <div class="progress-section reveal">
+      <div class="progress-item" data-h4="25" data-h5="95">
+        <div class="progress-label">
+          <span class="progress-name">Multimedia Support</span>
+          <span class="progress-vals"><span class="p4">HTML4: 25%</span><span class="p5">HTML5: 95%</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+        </div>
+      </div>
+      <div class="progress-item" data-h4="20" data-h5="90">
+        <div class="progress-label">
+          <span class="progress-name">Semantic Structure</span>
+          <span class="progress-vals"><span class="p4">HTML4: 20%</span><span class="p5">HTML5: 90%</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+        </div>
+      </div>
+      <div class="progress-item" data-h4="40" data-h5="98">
+        <div class="progress-label">
+          <span class="progress-name">Browser Compatibility</span>
+          <span class="progress-vals"><span class="p4">HTML4: 40%</span><span class="p5">HTML5: 98%</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+        </div>
+      </div>
+      <div class="progress-item" data-h4="10" data-h5="88">
+        <div class="progress-label">
+          <span class="progress-name">Offline &amp; Storage</span>
+          <span class="progress-vals"><span class="p4">HTML4: 10%</span><span class="p5">HTML5: 88%</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+        </div>
+      </div>
+      <div class="progress-item" data-h4="30" data-h5="92">
+        <div class="progress-label">
+          <span class="progress-name">Form Capabilities</span>
+          <span class="progress-vals"><span class="p4">HTML4: 30%</span><span class="p5">HTML5: 92%</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+        </div>
+      </div>
+      <div class="progress-item" data-h4="15" data-h5="95">
+        <div class="progress-label">
+          <span class="progress-name">Accessibility &amp; SEO</span>
+          <span class="progress-vals"><span class="p4">HTML4: 15%</span><span class="p5">HTML5: 95%</span></span>
+        </div>
+        <div class="progress-track">
+          <div class="bar4"></div>
+          <div class="bar5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Semantic -->
+  <section id="semantic">
+    <div class="section-title reveal">
+      <h2>Semantic Structure</h2>
+      <p>HTML5 gives meaning to your markup &mdash; machines and humans understand it alike.</p>
+    </div>
+    <div class="tags-demo reveal">
+      <div class="page-layout html4-layout">
+        <h3>HTML4 &mdash; Non-Semantic</h3>
+        <div class="layout-box">&lt;div id="header"&gt;</div>
+        <div class="layout-box">&lt;div id="nav"&gt;</div>
+        <div class="layout-box">&lt;div id="wrapper"&gt;
+          <div class="layout-box" style="margin-left:1rem">&lt;div id="content"&gt;</div>
+          <div class="layout-box" style="margin-left:1rem">&lt;div id="sidebar"&gt;</div>
+        </div>
+        <div class="layout-box">&lt;div id="footer"&gt;</div>
+      </div>
+      <div class="page-layout html5-layout">
+        <h3>HTML5 &mdash; Semantic</h3>
+        <div class="layout-box header">&lt;header&gt;</div>
+        <div class="layout-box nav">&lt;nav&gt;</div>
+        <div class="layout-box main">&lt;main&gt;
+          <div class="layout-box article">&lt;article&gt;</div>
+          <div class="layout-box aside">&lt;aside&gt;</div>
+        </div>
+        <div class="layout-box footer">&lt;footer&gt;</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Code Examples -->
+  <section id="code">
+    <div class="section-title reveal">
+      <h2>Code Examples</h2>
+      <p>See how the same tasks are written in HTML4 versus HTML5.</p>
+    </div>
+
+    <div class="tab-wrap">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tab-doctype" role="tab" onclick="switchTab('doctype')">Doctype</button>
+        <button class="tab-btn"        id="tab-media"   role="tab" onclick="switchTab('media')">Media</button>
+        <button class="tab-btn"        id="tab-forms"   role="tab" onclick="switchTab('forms')">Forms</button>
+        <button class="tab-btn"        id="tab-storage" role="tab" onclick="switchTab('storage')">Storage</button>
+      </div>
+    </div>
+
+    <div class="tab-panel active code-compare" id="panel-doctype">
+      <div class="code-block html4">
+        <div class="code-header"><span>HTML 4.01</span><span>DOCTYPE</span></div>
+        <pre><span class="cmt">&lt;!-- HTML 4.01 Strict --&gt;</span>
+<span class="kw">&lt;!DOCTYPE</span> HTML PUBLIC
+  <span class="str">"-//W3C//DTD HTML 4.01//EN"</span>
+  <span class="str">"http://www.w3.org/TR/html4/strict.dtd"</span>
+<span class="kw">&gt;</span>
+
+<span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">http-equiv</span>=<span class="val">"Content-Type"</span>
+          <span class="attr">content</span>=<span class="val">"text/html; charset=UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      </div>
+      <div class="code-block html5">
+        <div class="code-header"><span>HTML 5</span><span>DOCTYPE</span></div>
+        <pre><span class="cmt">&lt;!-- HTML5 -- Simple! --&gt;</span>
+<span class="kw">&lt;!DOCTYPE</span> <span class="fn">html</span><span class="kw">&gt;</span>
+
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>Page Title<span class="tag">&lt;/title&gt;</span>
+  <span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;/html&gt;</span>
+
+<span class="cmt">&lt;!-- Cleaner, shorter, case-insensitive --&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="tab-panel code-compare" id="panel-media">
+      <div class="code-block html4">
+        <div class="code-header"><span>HTML 4.01</span><span>VIDEO</span></div>
+        <pre><span class="cmt">&lt;!-- Flash plugin required --&gt;</span>
+<span class="tag">&lt;object</span>
+  <span class="attr">classid</span>=<span class="val">"clsid:D27CDB6E-AE6D..."</span>
+  <span class="attr">width</span>=<span class="val">"640"</span>
+  <span class="attr">height</span>=<span class="val">"360"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;param</span> <span class="attr">name</span>=<span class="val">"movie"</span>
+         <span class="attr">value</span>=<span class="val">"video.swf"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;param</span> <span class="attr">name</span>=<span class="val">"allowFullScreen"</span>
+         <span class="attr">value</span>=<span class="val">"true"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;/object&gt;</span>
+
+<span class="cmt">&lt;!-- Fragile, not mobile-friendly --&gt;</span></pre>
+      </div>
+      <div class="code-block html5">
+        <div class="code-header"><span>HTML 5</span><span>VIDEO</span></div>
+        <pre><span class="cmt">&lt;!-- Native browser support --&gt;</span>
+<span class="tag">&lt;video</span>
+  <span class="attr">src</span>=<span class="val">"movie.mp4"</span>
+  <span class="attr">width</span>=<span class="val">"640"</span>
+  <span class="attr">height</span>=<span class="val">"360"</span>
+  <span class="attr">controls</span>
+  <span class="attr">autoplay</span>
+  <span class="attr">loop</span><span class="tag">&gt;</span>
+
+  <span class="cmt">&lt;!-- Fallback for old browsers --&gt;</span>
+  Your browser does not support video.
+
+<span class="tag">&lt;/video&gt;</span>
+
+<span class="cmt">&lt;!-- Works on all devices natively! --&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="tab-panel code-compare" id="panel-forms">
+      <div class="code-block html4">
+        <div class="code-header"><span>HTML 4.01</span><span>FORMS</span></div>
+        <pre><span class="cmt">&lt;!-- Manual JS validation needed --&gt;</span>
+<span class="tag">&lt;form</span> <span class="attr">onsubmit</span>=<span class="val">"return validate()"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span>
+         <span class="attr">name</span>=<span class="val">"email"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span>
+         <span class="attr">name</span>=<span class="val">"age"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span>
+         <span class="attr">name</span>=<span class="val">"website"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span>
+<span class="cmt">&lt;!-- All inputs were "text" type --&gt;</span></pre>
+      </div>
+      <div class="code-block html5">
+        <div class="code-header"><span>HTML 5</span><span>FORMS</span></div>
+        <pre><span class="cmt">&lt;!-- Built-in validation and types --&gt;</span>
+<span class="tag">&lt;form&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span>
+         <span class="attr">placeholder</span>=<span class="val">"you@example.com"</span>
+         <span class="attr">required</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"number"</span>
+         <span class="attr">min</span>=<span class="val">"0"</span> <span class="attr">max</span>=<span class="val">"120"</span><span class="tag">&gt;</span>
+
+  <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="val">"url"</span>
+         <span class="attr">placeholder</span>=<span class="val">"https://..."</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;/form&gt;</span>
+<span class="cmt">&lt;!-- Date, color, range, search too! --&gt;</span></pre>
+      </div>
+    </div>
+
+    <div class="tab-panel code-compare" id="panel-storage">
+      <div class="code-block html4">
+        <div class="code-header"><span>HTML 4.01</span><span>STORAGE</span></div>
+        <pre><span class="cmt">&lt;!-- Cookies -- the only option --&gt;</span>
+
+<span class="fn">document</span>.<span class="fn">cookie</span> =
+  <span class="str">"username=Alice; "</span> +
+  <span class="str">"expires=Thu, 01 Jan 2026 "</span> +
+  <span class="str">"00:00:00 UTC; path=/"</span>;
+
+<span class="cmt">// Reading was equally painful:</span>
+<span class="kw">function</span> <span class="fn">getCookie</span>(name) {
+  <span class="kw">let</span> cookies = document.cookie.split(<span class="str">";"</span>);
+  <span class="kw">for</span>(<span class="kw">let</span> c <span class="kw">of</span> cookies) {
+    <span class="kw">if</span>(c.trim().startsWith(name))
+      <span class="kw">return</span> c.split(<span class="str">"="</span>)[1];
+  }
+}</pre>
+      </div>
+      <div class="code-block html5">
+        <div class="code-header"><span>HTML 5</span><span>STORAGE</span></div>
+        <pre><span class="cmt">&lt;!-- localStorage -- simple and powerful --&gt;</span>
+
+<span class="cmt">// Store data (up to 5-10 MB)</span>
+<span class="fn">localStorage</span>.setItem(<span class="str">"username"</span>, <span class="str">"Alice"</span>);
+
+<span class="cmt">// Read it back</span>
+<span class="kw">let</span> user = <span class="fn">localStorage</span>.getItem(<span class="str">"username"</span>);
+
+<span class="cmt">// sessionStorage -- cleared on tab close</span>
+<span class="fn">sessionStorage</span>.setItem(<span class="str">"token"</span>, <span class="str">"abc123"</span>);
+
+<span class="cmt">// IndexedDB for large structured data</span>
+<span class="cmt">// Service Workers for offline support</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Feature Table -->
+  <section>
+    <div class="section-title reveal">
+      <h2>Full Feature Matrix</h2>
+      <p>A comprehensive checklist of capabilities in each version.</p>
+    </div>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>HTML 4.01</th>
+            <th>HTML 5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Native Video &amp; Audio</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Canvas / WebGL</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Semantic Elements</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Geolocation API</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Web Workers</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>WebSockets</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Local &amp; Session Storage</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Drag &amp; Drop API</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>SVG / MathML inline</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Form Validation (built-in)</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Input types (email, date...)</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Microdata / ARIA</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Offline / Service Workers</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Responsive Images (picture)</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Custom Data Attributes (data-*)</td><td class="no">&#10007;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Tables</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Hyperlinks &amp; Anchors</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Basic Forms</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>CSS Stylesheets</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>JavaScript</td><td class="yes">&#10003;</td><td class="yes">&#10003;</td></tr>
+          <tr><td>Flash / Plugins</td><td class="yes">&#10003;</td><td class="no">&#10007; deprecated</td></tr>
+          <tr><td>Frames / Framesets</td><td class="yes">&#10003;</td><td class="no">&#10007; removed</td></tr>
+          <tr><td>&lt;font&gt; / &lt;center&gt; tags</td><td class="yes">&#10003;</td><td class="no">&#10007; obsolete</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- APIs -->
+  <section id="apis">
+    <div class="section-title reveal">
+      <h2>HTML5 New APIs</h2>
+      <p>HTML5 introduced a whole ecosystem of powerful browser APIs that didn't exist before.</p>
+    </div>
+    <div class="api-grid reveal">
+      <div class="api-card"><div class="api-icon">&#128506;&#65039;</div><div class="api-name">Geolocation API</div><div class="api-desc">Access the user's geographic location with their permission &mdash; powers maps and location-aware apps.</div></div>
+      <div class="api-card"><div class="api-icon">&#127912;</div><div class="api-name">Canvas API</div><div class="api-desc">Draw 2D graphics, charts, animations and games directly in the browser without plugins.</div></div>
+      <div class="api-card"><div class="api-icon">&#9889;</div><div class="api-name">Web Workers</div><div class="api-desc">Run JavaScript in background threads to keep the UI responsive during heavy computation.</div></div>
+      <div class="api-card"><div class="api-icon">&#128268;</div><div class="api-name">WebSockets</div><div class="api-desc">Full-duplex, real-time communication between browser and server &mdash; perfect for chat and live data.</div></div>
+      <div class="api-card"><div class="api-icon">&#128190;</div><div class="api-name">Web Storage</div><div class="api-desc">localStorage and sessionStorage for up to 10 MB of client-side key-value data.</div></div>
+      <div class="api-card"><div class="api-icon">&#128451;&#65039;</div><div class="api-name">IndexedDB</div><div class="api-desc">A full NoSQL database in the browser for storing large amounts of structured data offline.</div></div>
+      <div class="api-card"><div class="api-icon">&#9995;</div><div class="api-name">Drag &amp; Drop API</div><div class="api-desc">Native drag-and-drop interactions between elements or from the OS desktop into the browser.</div></div>
+      <div class="api-card"><div class="api-icon">&#128225;</div><div class="api-name">Service Workers</div><div class="api-desc">Background scripts that intercept network requests, enabling Progressive Web Apps and offline support.</div></div>
+      <div class="api-card"><div class="api-icon">&#127897;&#65039;</div><div class="api-name">Media Capture</div><div class="api-desc">getUserMedia() gives access to camera and microphone for video calling and recording.</div></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Timeline -->
+  <section id="timeline">
+    <div class="section-title reveal">
+      <h2>HTML History Timeline</h2>
+      <p>From Tim Berners-Lee's first draft to the living standard we use today.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1991</div>
+          <h3>HTML Born &#127760;</h3>
+          <p>Tim Berners-Lee publishes the first HTML specification at CERN with just 18 elements.</p>
+        </div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1995</div>
+          <h3>HTML 2.0 &#128221;</h3>
+          <p>First formal standard published by IETF, adding forms, images, and tables.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">1997</div>
+          <h3>HTML 4.0 / 4.01 &#128220;</h3>
+          <p>W3C releases HTML4 &mdash; introduces CSS support, scripting, and internationalization.</p>
+        </div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2004</div>
+          <h3>WHATWG Founded &#128295;&#65039;</h3>
+          <p>Apple, Mozilla, and Opera form WHATWG to continue evolving HTML outside W3C.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2008</div>
+          <h3>HTML5 First Draft &#128208;</h3>
+          <p>The first public working draft of HTML5 is published, introducing Canvas, Video and more.</p>
+        </div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2014</div>
+          <h3>HTML5 Finalized &#9989;</h3>
+          <p>W3C officially publishes HTML5 as a W3C Recommendation &mdash; a major milestone.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-year">2019+</div>
+          <h3>HTML Living Standard &#128260;</h3>
+          <p>WHATWG's Living Standard becomes the single authoritative HTML spec, updated continuously.</p>
+        </div>
+        <div class="timeline-content" style="visibility:hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner reveal">
+    <h2>Always use <span style="color:var(--html5)">HTML5</span> &#128640;</h2>
+    <p>HTML5 is the modern standard. It's supported by every browser, enables rich experiences, and is far more accessible and maintainable.</p>
+    <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" class="cta-btn" target="_blank" rel="noopener">
+      Explore on MDN &rarr;
+    </a>
+  </div>
+
+  <footer>
+    <p>Built with <strong>HTML5</strong> &middot; Comparing the evolution of the web platform &middot; 2026</p>
+  </footer>
+
+</div>
+
+<script>
+  function switchTab(id) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const timelineObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+        timelineObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.timeline-item').forEach(el => timelineObserver.observe(el));
+
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const items = entry.target.querySelectorAll('.progress-item');
+        items.forEach((item, i) => {
+          const h4 = item.dataset.h4;
+          const h5 = item.dataset.h5;
+          setTimeout(() => {
+            item.querySelector('.bar4').style.width = h4 + '%';
+            item.querySelector('.bar5').style.width = h5 + '%';
+          }, i * 120);
+        });
+        barObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const progSection = document.querySelector('.progress-section');
+  if (progSection) barObserver.observe(progSection);
+</script>
+
+</body>
+</html>
